@@ -1,55 +1,63 @@
-import { Card } from "react-bootstrap";
+import React from "react";
 import "../styles/Project.css";
-import { work_list } from "../images/assets";
+import { WORK_PROJECTS } from "../data/portfolioData";
 
 const WorkProject = () => {
   return (
-    <>
-      <h1
-        id="workedproject"
-        className="project-head"
-        data-aos="zoom-in"
-        data-aos-duration="1100"
-      >
-        Worked Projects
-      </h1>
-      <p
-        className="project-para mb-4"
-        data-aos="zoom-in"
-        data-aos-duration="1100"
-      >
-        {" "}
-        Things I’ve built in my work{" "}
-      </p>
+    <section id="workedproject" aria-labelledby="workedproject-heading" className="section-block">
       <div className="container">
-        <div className="row">
-          {work_list.map((movie) => (
-            <div className="col-lg-4 col-sm-12 mt-3 mb-3">
-              <Card
-                className="body-card w-100 w-sm-100"
-                data-aos="zoom-in"
-                data-aos-duration="900"
-              >
-                <Card.Body className="card-common-bg">
-                  <Card.Title className="card-title card-common-bg">
-                    {movie.pro_name}
-                  </Card.Title>
+        <h2
+          id="workedproject-heading"
+          className="section-title"
+          data-aos="fade-up"
+          data-aos-duration="700"
+        >
+          Worked Projects
+        </h2>
+        <p
+          className="section-subtitle"
+          data-aos="fade-up"
+          data-aos-duration="700"
+        >
+          Production institutional portals and Educational ERP modules delivered
+          in my work
+        </p>
 
-                  <Card.Text className="text card-common-bg fs-6">
-                    <b className="card-common-bg">-</b>
-                    {movie.desc1}
-                  </Card.Text>
-                  <Card.Text className="text card-common-bg fs-6">
-                    <b className="card-common-bg">-</b>
-                    {movie.desc2}
-                  </Card.Text>
-                </Card.Body>
-              </Card>
+        <div className="row g-4">
+          {WORK_PROJECTS.map((project) => (
+            <div
+              key={project.id}
+              className="col-lg-6"
+              data-aos="fade-up"
+              data-aos-duration="700"
+            >
+              <article className="portfolio-card p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div className="work-meta-row">
+                    <span className="work-org-badge">{project.organization}</span>
+                    <span className="work-period-text">{project.period}</span>
+                  </div>
+                  <h3 className="card-title work-card-title">{project.title}</h3>
+                  <ul className="work-points-list">
+                    {project.points.map((point, index) => (
+                      <li key={`${project.id}-pt-${index}`}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="stack-tag-row mt-3">
+                  {project.stack.map((tech) => (
+                    <span key={`${project.id}-${tech}`} className="tech-pill">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </article>
             </div>
           ))}
         </div>
       </div>
-    </>
+    </section>
   );
 };
 

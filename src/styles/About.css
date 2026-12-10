@@ -1,39 +1,84 @@
-.about-head {
-  color: var(--Solid-Heading-Dark-mode, #ccc);
-  text-align: center;
-  font-family: Poppins;
-  font-size: 48px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 26px;
-  margin-top: 100px;
+.about-card-heading {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent-sky);
+  margin-bottom: 1rem;
 }
+
 .about-para {
-  color: var(--light-Content, #a7a7a7);
-  text-align: left;
-  font-family: Poppins;
-  font-size: 23px;
-  font-style: normal;
-  font-weight: 400;
-  margin-top: 40px;
-  line-height: 30px;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
 }
+
+.about-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .about-table {
-  margin-top: 40px;
-  font-size: 1.5rem;
+  width: 100%;
+  border-collapse: collapse;
 }
-table,
-th,
-td {
-  border: 1px solid white;
+
+.about-table tr {
+  border-bottom: 1px solid var(--border-subtle);
 }
-@media (max-width: 480px) {
-  .about-para {
-    font-size: 18px;
-    text-align: center;
+
+.about-table tr:last-child {
+  border-bottom: none;
+}
+
+.about-question {
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  width: 34%;
+  vertical-align: top;
+}
+
+.about-answer {
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  padding: 0.6rem 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.about-email-link {
+  color: var(--accent-teal);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.about-email-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 576px) {
+  .about-table,
+  .about-table tbody,
+  .about-table tr,
+  .about-table th,
+  .about-table td {
+    display: block;
+    width: 100%;
   }
-  .about-table {
-    margin-top: 20px;
-    font-size: 1rem;
+
+  .about-table tr {
+    padding: 0.55rem 0;
+  }
+
+  .about-question {
+    padding: 0 0 0.15rem;
+    font-size: 0.8rem;
+  }
+
+  .about-answer {
+    padding: 0;
+    font-size: 0.92rem;
   }
 }

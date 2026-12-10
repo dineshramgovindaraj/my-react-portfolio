@@ -1,63 +1,80 @@
-#footer {
-  background-color: #363636;
-  height: 150px;
-  margin-bottom: 80px;
+.portfolio-footer {
+  background-color: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+  padding: 44px 0 32px;
+  margin-top: 48px;
 }
+
 .footer-head {
-  font-weight: bolder;
-  text-align: center;
-  color: #cccccc;
-  font-family: "Poppins", sans-serif;
-  font-size: 22px;
-  margin: 25px 50px;
-  background-color: #363636;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
 }
-.footer-img-flex {
+
+.footer-alert {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.footer-links-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  background-color: #363636;
+  gap: 0.85rem 1.25rem;
+  margin-bottom: 1.5rem;
 }
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.5rem 1rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-social-link:hover {
+  border-color: var(--accent-teal);
+  color: var(--accent-teal);
+}
+
 .footer-img {
-  background-color: #363636;
-  margin: 10px 20px;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  object-fit: contain;
 }
-.bg-common {
-  background-color: #363636;
-}
-.footer-text-div {
-  margin: 50px;
-}
+
 .footer-text {
-  font-family: Poppins;
-  text-align: center;
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 26px;
-  margin: -35px;
-  margin-bottom: 10px;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  margin: 0;
 }
-.footer-span {
-  background-image: linear-gradient(to right, #00c0fd, #e70faa);
-  -webkit-background-clip: text;
-  color: transparent;
-}
-.footer-alert {
-  font-size: 10px;
-  text-align: center;
-  margin: 0px;
-  color: aquamarine;
-}
-@media (max-width: 480px) {
-  .footer-text {
-    font-size: 14px;
-    margin-top: -45px;
+
+@media (max-width: 576px) {
+  .portfolio-footer {
+    padding: 36px 0 28px;
+    margin-top: 32px;
   }
-  #footer {
-    height: 95px;
+
+  .footer-links-row {
+    flex-direction: column;
+    align-items: stretch;
   }
-  .footer-alert {
-    margin-top: -15px;
+
+  .footer-social-link {
+    width: 100%;
   }
 }

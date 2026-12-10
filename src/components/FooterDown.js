@@ -2,70 +2,56 @@ import React from "react";
 import "../styles/Footer.css";
 import Github from "../images/footer-git.png";
 import Linkedin from "../images/linkedin-new.png";
-import Instagram from "../images/instagram-new.png";
+import { PROFILE } from "../data/portfolioData";
+
 const FooterDown = () => {
-  
   return (
-    <>
-      <section id="footer">
-        <hr />
-        <div className="footer-head">Contact</div>
-        <p className="bg-common footer-alert">
-          Click the icon below to check out my social media platforms! 🌐👀
+    <footer id="footer" className="portfolio-footer">
+      <div className="container text-center">
+        <h2 className="footer-head">Get in Touch</h2>
+        <p className="footer-alert">
+          Open to Java Full Stack, Spring Boot, and Full Stack Developer roles
+          in {PROFILE.location}.
         </p>
-        <div className="footer-img-flex ">
-          <div className="bg-common">
-            <a
-              href="https://www.linkedin.com/in/dinesh-ram-govindaraj/"
-              className="bg-common"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img
-                src={Linkedin}
-                className="footer-img"
-                style={{ height: "34px" }}
-                target="_blank"
-                alt="linkedin"
-              />
-            </a>
-          </div>
 
-          <div className="bg-common">
-            <a
-              href="https://github.com/dineshramGovindaraj"
-              className="bg-common"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src={Github} className="footer-img" alt="github" />
-            </a>
-          </div>
+        <div className="footer-links-row">
+          <a
+            href={PROFILE.linkedin}
+            className="footer-social-link"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn profile"
+          >
+            <img src={Linkedin} className="footer-img" alt="" aria-hidden="true" />
+            <span>LinkedIn</span>
+          </a>
 
-          <div className="bg-common">
-            <a
-              href="https://www.instagram.com/___dinesh_ram___?igshid=MTNiYzNiMzkwZA=="
-              className="bg-common"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img
-                src={Instagram}
-                className="footer-img"
-                style={{ height: "34px" }}
-                alt="instagram"
-              />
-            </a>
-          </div>
+          <a
+            href={PROFILE.github}
+            className="footer-social-link"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub profile"
+          >
+            <img src={Github} className="footer-img" alt="" aria-hidden="true" />
+            <span>GitHub</span>
+          </a>
+
+          <a
+            href={`mailto:${PROFILE.email}`}
+            className="footer-social-link"
+            aria-label="Send email to Dinesh Ram"
+          >
+            <span>{PROFILE.email}</span>
+          </a>
         </div>
-        <div className="footer-text-div">
-          <p className="footer-text">
-            Designed and developed by{" "}
-            <span className="footer-span">Dinesh Ram</span>{" "}
-          </p>
-        </div>
-      </section>
-    </>
+
+        <p className="footer-text">
+          Designed and developed by{" "}
+          <span className="gradient-text fw-semibold">{PROFILE.name}</span>
+        </p>
+      </div>
+    </footer>
   );
 };
 

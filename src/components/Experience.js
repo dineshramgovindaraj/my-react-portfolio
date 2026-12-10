@@ -1,52 +1,69 @@
-import { Card } from "react-bootstrap";
+import React from "react";
+import { EXPERIENCE_ITEMS } from "../data/portfolioData";
+import "../styles/Project.css";
 
 const Experience = () => {
   return (
-    <>
-      <h1
-        id="experience"
-        className="project-head"
-        data-aos="zoom-in"
-        data-aos-duration="1100"
-      >
-        Work Experience
-      </h1>
-      <p
-        className="project-para mb-4"
-        data-aos="zoom-in"
-        data-aos-duration="1100"
-      >
-        {" "}
-        My Work Experience{" "}
-      </p>
-      <div className="mb-5 mt-5 container d-flex justify-content-center">
-        <Card
-          className="body-card w-lg-50"
-          data-aos="zoom-in"
-          data-aos-duration="900"
+    <section id="experience" aria-labelledby="experience-heading" className="section-block">
+      <div className="container">
+        <h2
+          id="experience-heading"
+          className="section-title"
+          data-aos="fade-up"
+          data-aos-duration="700"
         >
-          <Card.Body className="card-common-bg">
-            <Card.Title className="card-title card-common-bg">
-              Experience
-            </Card.Title>
+          Work Experience
+        </h2>
+        <p
+          className="section-subtitle"
+          data-aos="fade-up"
+          data-aos-duration="700"
+        >
+          2+ years of production full-stack engineering across institutional and
+          enterprise systems
+        </p>
 
-            <Card.Text className="text card-common-bg fs-6">
-              Firstline Infotech Pvt Ltd, T.Nagar ,Chennai (Sep 2024 - Present)
-            </Card.Text>
-            <Card.Text className="text card-common-bg fs-6">
-              <b className="card-common-bg">-</b>
-              Design and develop an ERP system tailored for educational
-              institutions and healthcare facilities
-            </Card.Text>
-            <Card.Text className="text card-common-bg fs-6">
-              <b className="card-common-bg">-</b>
-              Implemented data storage using PostgreSQL with normalization
-              techniques to eliminate redundancy and optimize space usage.
-            </Card.Text>
-          </Card.Body>
-        </Card>
+        <div className="experience-timeline">
+          {EXPERIENCE_ITEMS.map((item) => (
+            <article
+              key={item.id}
+              className="portfolio-card experience-card p-4"
+              data-aos="fade-up"
+              data-aos-duration="700"
+            >
+              <div className="experience-header">
+                <div>
+                  <h3 className="experience-role">{item.role}</h3>
+                  <p className="experience-org">
+                    {item.organization} · {item.location}
+                  </p>
+                </div>
+                <div className="experience-meta">
+                  <span className="experience-period">{item.period}</span>
+                  {item.current && (
+                    <span className="current-badge">Current</span>
+                  )}
+                </div>
+              </div>
+
+              <ul className="experience-list">
+                {item.highlights.map((point, index) => (
+                  <li key={`${item.id}-pt-${index}`}>{point}</li>
+                ))}
+              </ul>
+
+              <div className="stack-tag-row">
+                {item.stack.map((tech) => (
+                  <span key={`${item.id}-${tech}`} className="tech-pill">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
-    </>
+    </section>
   );
 };
 

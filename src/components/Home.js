@@ -2,54 +2,67 @@ import React from "react";
 import "../styles/Home.css";
 import Myimg from "../images/my-image.jpeg";
 import { TypeAnimation } from "react-type-animation";
+import { PROFILE } from "../data/portfolioData";
 
 const Home = () => {
-  // const dwAlert = () => {
-  //   alert("CV Not added");
-  //   const link =
-  //     "https://drive.google.com/file/d/1h9nS6tJlM5kbt-BMsWW4aU6IoPIHUJf0/view?usp=drivesdk";
-  // };
-
   return (
-    <>
-      <div id="home" className="container">
-        <div className="home-flex row">
+    <section id="home" className="home-section">
+      <div className="container">
+        <div className="row align-items-center gy-4">
           <div
-            data-aos="flip-right"
-            data-aos-easing="linear"
-            data-aos-duration="1200"
-            className="col-lg-6 col-md-6 col-sm-12"
+            data-aos="fade-up"
+            data-aos-duration="700"
+            className="col-lg-5 col-md-5 text-center"
           >
-            <img className="avathar-img" src={Myimg} alt="avathar" />
+            <img
+              className="avathar-img"
+              src={Myimg}
+              alt={PROFILE.name}
+            />
           </div>
-          <div className="col-lg-6 col-md-6 col-sm-12">
+          <div className="col-lg-7 col-md-7 hero-copy">
+            <span className="hero-badge">
+              {PROFILE.location} · {PROFILE.experienceHighlight}
+            </span>
             <h1 className="home-head">
+              Hi, I&apos;m <span className="gradient-text">{PROFILE.name}</span>
+            </h1>
+            <p className="hero-role" aria-live="polite">
               <TypeAnimation
                 sequence={[
-                  `Hi 👋,\n My name is \n Dinesh Ram \n I build things for web`,
-                  1000,
-                  "",
+                  "Java Full Stack Developer",
+                  1800,
+                  "Spring Boot & React.js Developer",
+                  1800,
+                  "PostgreSQL & Microservices Engineer",
+                  1800,
                 ]}
-                speed={40}
-                style={{
-                  whiteSpace: "pre-line",
-                }}
+                speed={45}
                 repeat={Infinity}
               />
-            </h1>
-            <div>
-              {/* <Link to={"/page-not-found"}> */}
-              <a href="https://drive.google.com/file/d/1M9ew_-Vj4RRO7muAHA_yhncnZyajCW4z/view?usp=drive_link">
-                <button className="btn btn-secondary cv-btn">
-                  Download CV
-                </button>
+            </p>
+            <p className="hero-summary">
+              Software Developer at IIT Madras building enterprise portals,
+              workflow automation, and scalable full-stack applications with Core
+              Java, Spring Boot, React.js, PostgreSQL, SDD, and MCP.
+            </p>
+            <div className="hero-actions">
+              <a href="#workedproject" className="btn hero-btn-primary">
+                View Worked Projects
               </a>
-              {/* </Link> */}
+              <a
+                href={PROFILE.cvUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn hero-btn-secondary"
+              >
+                Download CV
+              </a>
             </div>
           </div>
         </div>
       </div>
-    </>
+    </section>
   );
 };
 
